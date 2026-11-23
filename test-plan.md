@@ -39,11 +39,11 @@
 ---
 
 ## 3. Approach & Tooling
-* **Exploratory Charters:** 30–45 minute time-boxed sessions probing positive, negative, and edge cases with browser DevTools (Console & Network) open.
-* **Design-Informed QA:** Flagging visual hierarchy and interaction friction concisely alongside functional defects.
+* **Exploratory Charters:** I run 30–45 minute time-boxed sessions probing positive, negative, and edge cases with browser DevTools (Console & Network) open.
+* **Design-Informed QA:** I flag visual hierarchy, layout, and interaction friction concisely alongside functional defects.
 * **Tooling:**
-  * **GitHub Issues:** Defect tracking and evidence (screenshots/clips, console logs).
-  * **Playwright + TypeScript:** Reserved for automating stabilized critical paths—not shifting early UI.
+  * **GitHub Issues:** Where I log defects with repro steps, evidence (screenshots/clips, console logs), and priority/impact context.
+  * **Playwright + TypeScript:** Where I will automate critical paths once core flows stabilize—not while early UI is still shifting rapidly.
 
 ---
 
@@ -58,8 +58,8 @@
 ---
 
 ## 5. Communication & Release Readiness
-* **Reporting:** Plain-language updates to the founder after testing sessions, highlighting practical user/business impact.
+* **Reporting:** After testing sessions, I give the founder a concise update in plain language covering what I tested, what broke, and the practical impact of leaving open issues unaddressed.
 * **Exit Criteria:**
-  * Core flows and role boundaries tested across positive, negative, and edge cases.
-  * All **High (P1)** bugs resolved (or explicitly accepted as known risks by the founder).
-  * **Medium (P2)** and **Low (P3)** bugs logged in GitHub Issues with reproduction steps.
+  * Core flows and role boundaries have been tested across positive, negative, and relevant edge cases.
+  * All **High (P1)** bugs are resolved (or explicitly accepted as known risks by the founder).
+  * **Medium (P2)** and **Low (P3)** bugs are logged in GitHub Issues with clear reproduction steps.
