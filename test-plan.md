@@ -1,6 +1,6 @@
 # Test Plan — Techmo
 
-> **Product Overview:** A platform connecting **Donors** (cash/equipment), **ChangeMakers / NGOs** (tech tasks), and **Tech Volunteers** (skills & execution).
+> **Product Overview:** A platform connecting **Donors** (guest cash/equipment contributors), **ChangeMakers / NGOs** (tech tasks), and **Tech Volunteers** (skills & execution).
 
 ---
 
@@ -9,15 +9,15 @@
 * **Test Basis:** Live UI/flows, API/network behavior, and direct clarifications with the founder.
 
 ### User Roles & Access
-| Role | Core Permissions & Responsibilities |
-| :--- | :--- |
-| **Donor** | Contributes cash or physical/tech equipment. |
-| **ChangeMaker / NGO** | Publishes tech tasks and marks submitted work as completed. |
-| **Tech Volunteer** | Lists technical skills, accepts tasks, and submits completed work. |
+| Role | Auth Model | Core Permissions & Responsibilities |
+| :--- | :--- | :--- |
+| **Donor** | Guest / Unauthenticated | Contributes cash or physical/tech equipment without creating an account. |
+| **ChangeMaker / NGO** | Authenticated Account | Publishes tech tasks/equipment requests and marks submitted work as completed. |
+| **Tech Volunteer** | Authenticated Account | Lists technical skills, accepts tasks, and submits completed work. |
 
 ### High-Impact Flows
-1. **Auth & Routing:** Sign-up, sign-in, and role-based dashboard access.
-2. **Donations:** Cash and equipment contribution flows.
+1. **Auth & Routing:** Sign-up, sign-in, and role isolation between ChangeMaker / NGO and Tech Volunteer accounts.
+2. **Donations (Guest):** Cash and equipment contribution flows for unauthenticated Donors.
 3. **Volunteering:** Skill listing and volunteer onboarding.
 4. **Task Creation:** ChangeMaker / NGO publishing a tech task.
 5. **Task Submission:** Tech Volunteer accepting and submitting a task.
@@ -28,12 +28,12 @@
 ## 2. Scope & Top Risks
 
 ### Scope
-* **In-Scope:** Role-based access (RBAC), donation & task lifecycle states, positive/negative/edge cases, and UI/UX usability feedback.
+* **In-Scope:** Role-based access (RBAC) between ChangeMakers and Volunteers, guest donation flows, task lifecycle states, positive/negative/edge cases, and UI/UX usability feedback.
 * **Out-of-Scope:** Deep security/penetration audits, load testing, and minor polish on secondary pages while core flows stabilize.
 
 ### Top Risks
-* **Role & Ownership Leaks:** Cross-role route access or unauthorized task state changes.
-* **Financial & Data Integrity:** Failed/duplicate donations or corrupted task states on refresh/retry.
+* **Role & Ownership Leaks:** Cross-role route access between ChangeMaker and Tech Volunteer accounts, or guests accessing protected routes directly.
+* **Financial & Data Integrity:** Failed/duplicate guest donations or corrupted task states on refresh/retry.
 * **UX & State Confusion:** Unclear status feedback, broken back-navigation, or layout blockers.
 
 ---
