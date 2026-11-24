@@ -1,12 +1,12 @@
 # Charter 01: Sign-Up, Sign-In & Role-Based Access Boundaries
 
-- **Date:** YYYY-MM-DD
+- **Date:** 2026-11-23
 - **Time Box:** 30–45 minutes
 - **Target URL / Env:**
-- **Accounts I Used:** Donor, ChangeMaker / NGO, Tech Volunteer
+- **Accounts I Used:** Donor (Guest), ChangeMaker / NGO, Tech Volunteer
 
 ## My Mission
-I am testing how Techmo assigns roles during sign-up/sign-in and whether it properly isolates dashboards and actions across **Donor**, **ChangeMaker / NGO**, and **Tech Volunteer**. My goal is to catch broken routing, cross-role access leaks, or confusing session states.
+I am testing how Techmo assigns roles during sign-up/sign-in and whether it properly isolates dashboards and actions between **ChangeMaker / NGO**, and **Tech Volunteer** (and verify that Guest / Donor sessions cannot access protected role routes). My goal is to catch broken routing, cross-role access leaks, or confusing session states.
 
 ## Areas I Will Probe
 - **Positive:** I will sign up and sign in as each role to verify that my landing dashboard, navigation, and available actions match the role I selected.
@@ -25,5 +25,5 @@ I am testing how Techmo assigns roles during sign-up/sign-in and whether it prop
 
 ## Post-Session Debrief
 - **GitHub Issues I Opened:** 
-- **My Founder Update (Plain:** 
+- **My Founder Update:** 
 - **What I Will Test Next:**
