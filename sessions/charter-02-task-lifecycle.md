@@ -30,6 +30,7 @@ Explore the core Techmo value loop: building and validating a project request as
 
 ### My UI/UX Notes & Questions for the Founder
 - **Post-approval onboarding dead-end:** Signing in after ChangeMaker approval displays the approval status on the dashboard, but there is no onboarding guidance, checklist, or primary CTA showing newly approved users where to go or how to start their first project listing.
+- **Project type selection UX:** Card titles ("Something built for us" vs. "Equipment for our work") are inconsistent and vague, the SOFTWARE pill contradicts including "training" in the description, and the example text reads like unformatted tag slugs ("website, website minor update, website set-up...").
 
 ---
 
