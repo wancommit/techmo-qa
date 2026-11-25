@@ -23,18 +23,19 @@ Explore the core Techmo value loop: building and validating a project request as
 ## Session Notes
 
 ### What Worked
-* 
+- ChangeMaker approval status is visible on the dashboard upon signing in.
 
 ### Bugs & Weird Behavior (Steps, Role & DevTools Clues)
-* 
+- **[BUG-05] Pre-approval project draft disappears after ChangeMaker approval (High):** Signed in after ChangeMaker approval and navigated to Projects; the project draft created prior to approval is missing and cannot be found anywhere on the dashboard.
 
 ### My UI/UX Notes & Questions for the Founder
-* 
+- **Post-approval onboarding dead-end:** Signing in after ChangeMaker approval displays the approval status on the dashboard, but there is no onboarding guidance, checklist, or primary CTA showing newly approved users where to go or how to start their first project listing.
 
 ---
 
 ## GitHub Issues Opened
-* 
+- [ ] `#5` — Pre-approval project draft disappears after ChangeMaker approval
+- [ ] `#6` — Missing post-approval onboarding guidance / CTA for newly approved ChangeMakers
 
 ---
 
