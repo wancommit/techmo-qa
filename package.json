@@ -1,0 +1,24 @@
+{
+  "name": "techmo-qa",
+  "version": "1.0.0",
+  "description": "Quality assurance workspace for **Techmo**, covering risk-based exploratory testing charters (SBTM), defect triage, UX observations, and future automated regression checks (Playwright + TypeScript).",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wancommit/techmo-qa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/wancommit/techmo-qa/issues"
+  },
+  "homepage": "https://github.com/wancommit/techmo-qa#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10"
+  }
+}
