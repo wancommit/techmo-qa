@@ -1,6 +1,6 @@
 # Charter 02: Core Task Lifecycle (Create, Discover, Claim & Submit)
 
-- **Date:** 2026-11-24 – 2026-11-24
+- **Date:** 2026-11-24 
 - **Time Box:** 90 mins (across ChangeMaker, Volunteer & Admin review checkpoints)
 - **Environment:** Web (Desktop / Responsive Viewport, Chrome + DevTools)
 - **Accounts Used:** ChangeMaker / NGO (Approved), Tech Volunteer
