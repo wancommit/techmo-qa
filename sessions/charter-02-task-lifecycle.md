@@ -37,6 +37,7 @@ Explore the core Techmo value loop: building and validating a project request as
 - **[P3] Shared confirmation modal component renders pinned to top-left corner (`0, 0`):** Triggering confirmation modals across both roles—**Delete this project?** (ChangeMaker), **Start the project?** (Tech Volunteer), and **Sign off the finished work?** (ChangeMaker)—renders the dialog flush against the top-left edge of the viewport, overlapping the sidebar and clipping the page header instead of centering on screen.
 - **[P3] Selecting a template immediately creates an empty draft with no back-to-catalog path:** Clicking a template in `/dashboard/projects/builder/?track=BUILD` auto-persists an empty draft; navigating back exits to `/dashboard/projects`, forcing users to delete the draft just to inspect or switch templates.
 - **Submitted brief retains active delete icon:** Projects in `WITH TECHMO` review status still display an active trash icon next to `View brief`—worth verifying whether ChangeMakers are intended to delete briefs mid-review.
+- **[P3] Duplicate option with shared selection state on Tech Volunteer application form:** In the Volunteer project application checklist, the *"Someone to make decisions and give feedback"* option renders twice and toggles both checkboxes simultaneously when clicked (`#9`).
 
 ### My UI/UX Notes & Questions for the Founder
 - **Post-approval onboarding guidance & dashboard real estate:** While the Home dashboard provides a `+ New project` CTA, first-time approved ChangeMakers get no walkthrough of the review/matching workflow, and prominent right-column space is used for static profile metadata (*"Causes you work on"*).
@@ -55,7 +56,7 @@ Explore the core Techmo value loop: building and validating a project request as
 - [x] `#6` — `[P3] ChangeMaker dashboard UX: No post-approval workflow walkthrough and prominent static "Causes you work on" card`
 - [x] `#7` — `[P3] Project builder UX: Selecting a template immediately creates an empty draft with no option to return to the template catalog`
 - [x] `#8` — `[P3] Delete project confirmation modal renders pinned to top-left corner instead of centered`
-- [x] `#9` — *(Logged during Charter 02 session)*
+- [x] `#9` — `[P3] Tech Volunteer application UI: Duplicate "Someone to make decisions and give feedback" option renders twice and shares selection state`
 - [x] `#10` — `[P3] Tech Volunteer project workspace: "Start the project?" confirmation modal renders pinned to top-left corner instead of centered`
 - [x] `#11` — `[P2] Tech Volunteer milestone submission: Dependent milestones can be submitted before prerequisite milestones are approved`
 
