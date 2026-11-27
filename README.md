@@ -1,8 +1,39 @@
 # Techmo QA
 
-Quality assurance workspace for **Techmo**, covering exploratory testing charters, risk tracking, and future automated regression checks (Playwright + TypeScript).
+Quality assurance workspace for **Techmo**, covering risk-based exploratory testing charters (SBTM), defect triage, UX observations, and future automated regression checks (Playwright + TypeScript).
 
-## Structure
-- `test-plan.md` — Living test plan: scope, roles, risks, triage rules, and release readiness criteria.
-- `sessions/` — Time-boxed exploratory testing charters, raw session notes, and post-session debriefs.
-- `tests/` *(future)* — Automated Playwright + TypeScript checks added once core flows stabilize.
+---
+
+## Executive Summary
+
+Across three structured exploratory testing charters covering **Guest Donor**, **ChangeMaker / NGO**, and **Tech Volunteer** workflows, **12 reproducible defects** were identified, triaged by severity/priority, and logged in GitHub Issues.
+
+| Priority | Count | Key Areas Impacted |
+| :--- | :---: | :--- |
+| **P2 (Medium / Functional)** | 6 | Pre-approval draft data loss (`#5`), dependent milestone submission bypass (`#11`), guest equipment multi-select/validation (`#1`, `#2`), post-donation routing (`#3`), zero-selection volunteer matching criteria (`#12`) |
+| **P3 (Low / UI & UX)** | 6 | Shared confirmation modal positioning pinned at `(0, 0)` (`#8`, `#10`), auto-persisted empty drafts on template/equipment selection (`#7`), duplicate application checkbox state (`#9`), dashboard/donation UX polish (`#4`, `#6`) |
+
+---
+
+## Exploratory Testing Charters
+
+| Charter | Focus Area | Roles Covered | Status | Issues Logged |
+| :--- | :--- | :--- | :---: | :--- |
+| [`sessions/charter-01-rbac.md`](sessions/charter-01-rbac.md) | Authentication, Role Routing, RBAC Boundaries & Guest Donor Flows | Guest (Donor), ChangeMaker, Tech Volunteer | Complete | `#1` – `#4` |
+| [`sessions/charter-02-lifecycle.md`](sessions/charter-02-lifecycle.md) | End-to-End Task Lifecycle: Brief Creation, Matching, Handover, Milestones & Sign-Off | ChangeMaker, Tech Volunteer | Complete | `#5` – `#11` |
+| [`sessions/charter-03-validation.md`](sessions/charter-03-validation.md) | Input Validation, Boundary Conditions, Search/Filters & State Integrity | ChangeMaker, Tech Volunteer | Complete | `#12` |
+
+---
+
+## Key Verified Guardrails & Highlights
+- **End-to-End Value Loop Verified:** Full project lifecycle confirmed from ChangeMaker brief submission through Techmo admin approval, volunteer matching, handover, milestone approval, ChangeMaker sign-off, and automated Volunteer **Impact** metric updates (hours contributed, projects completed, ChangeMakers supported)[cite: 1, 2, 3, 4].
+- **Security & Route Protection:** Unauthenticated route guards, cross-role isolation, logout session invalidation, `404` handling on invalid project IDs, and HTML/XSS output escaping on profile fields verified[cite: 7].
+- **Root-Cause Deduplication:** Shared UI defects (such as confirmation modals rendering at `top: 0, left: 0` across Delete, Start Project, and Sign-Off dialogs[cite: 2], and auto-draft creation across both Software and Equipment catalogs) were consolidated with cross-reproduction notes rather than filed as duplicate tickets.
+
+---
+
+## Repository Structure
+- `test-plan.md` — Living test plan: scope, user personas, risk matrix, severity/priority triage rules, and release readiness criteria.
+- `sessions/` — Time-boxed Session-Based Test Management (SBTM) charters, execution logs, UI/UX notes, and post-session debriefs.
+- `issues` *(GitHub Issues tab)* — Structured bug reports (`#1`–`#12`) with reproduction steps, expected vs. actual behavior, and suggested fixes.
+- `tests/` *(planned)* — Automated Playwright + TypeScript smoke and regression suite targeting core RBAC, lifecycle, and validation paths.
