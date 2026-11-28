@@ -42,12 +42,14 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setup'],
     },
 
     {
       name: 'setup',
       testMatch: /.*\.setup\.ts/,
     },
+    
 
     // 2. Unauthenticated guest tests (no storageState)
     {
