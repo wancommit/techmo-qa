@@ -1,5 +1,7 @@
 # Techmo QA
 
+[![Playwright Regression Suite](https://github.com/wancommit/techmo-qa/actions/workflows/playwright.yml/badge.svg)](https://github.com/wancommit/techmo-qa/actions/workflows/playwright.yml)
+
 Quality assurance workspace for **Techmo**, covering risk-based exploratory testing charters (SBTM), defect triage, UX observations, and automated regression checks (Playwright + TypeScript).
 
 ---
