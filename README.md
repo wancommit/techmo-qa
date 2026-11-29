@@ -13,7 +13,7 @@ I found and logged **13 reproducible defects** across three exploratory testing 
 | Priority | Count | Impacted Areas |
 | :--- | :---: | :--- |
 | **P2 (Medium / Functional)** | 7 | Saved draft missing after account approval (`#5`), submitting later milestones before earlier ones are approved (`#11`), guest equipment multi-select and validation issues (`#1`, `#2`), unexpected destination on post-donation primary button (`#3`), no limit on volunteer matching selections (`#12`, `#13`) |
-| **P3 (Low / UI & UX)** | 6 | Confirmation pop-ups stuck in the top-left corner (`#8`, `#10`), going back after selecting a tech solution or equipment request creates a draft and forces a restart (`#7`), duplicate checkbox state when applying (`#9`), dashboard/donation layout polish (`#4`, `#6`) |
+| **P3 (Low / UI & UX)** | 6 | Confirmation pop-ups stuck in the top-left corner (`#8`, `#10`), going back after selecting a tech solution or equipment request creates a draft and forces a restart (`#7`), a checkbox option appearing twice on the volunteer application form (`#9`), dashboard/donation layout polish (`#4`, `#6`) |
 
 ---
 
