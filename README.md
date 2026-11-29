@@ -6,36 +6,36 @@ Techmo QA workspace with exploratory test charters, bug tracking, UX notes, and 
 
 ---
 
-## Executive Summary
+## Overview
 
-Across three structured exploratory testing charters covering **Guest Donor**, **ChangeMaker / NGO**, and **Tech Volunteer** workflows, **13 reproducible defects** were identified, triaged by severity/priority, and logged in GitHub Issues.
+I found and logged **13 reproducible defects** across three exploratory testing charters covering **Guest Donor**, **ChangeMaker / NGO**, and **Tech Volunteer** flows, ranked by impact and urgency.
 
-| Priority | Count | Key Areas Impacted |
+| Priority | Count | Impacted Areas |
 | :--- | :---: | :--- |
-| **P2 (Medium / Functional)** | 7 | Pre-approval draft data loss (`#5`), dependent milestone submission bypass (`#11`), guest equipment multi-select/validation (`#1`, `#2`), post-donation routing (`#3`), unbounded volunteer matching selections (`#12`, `#13`) |
-| **P3 (Low / UI & UX)** | 6 | Shared confirmation modal positioning pinned at `(0, 0)` (`#8`, `#10`), auto-persisted empty drafts on template/equipment selection (`#7`), duplicate application checkbox state (`#9`), dashboard/donation UX polish (`#4`, `#6`) |
+| **P2 (Medium / Functional)** | 7 | Saved draft missing after account approval (`#5`), submitting later milestones before earlier ones are approved (`#11`), guest equipment multi-select and validation issues (`#1`, `#2`), unexpected destination on post-donation primary button (`#3`), no limit on volunteer matching selections (`#12`, `#13`) |
+| **P3 (Low / UI & UX)** | 6 | Confirmation pop-ups stuck in the top-left corner (`#8`, `#10`), going back after selecting a tech solution or equipment request creates a draft and forces a restart (`#7`), duplicate checkbox state when applying (`#9`), dashboard/donation layout polish (`#4`, `#6`) |
 
 ---
 
 ## Exploratory Testing Charters
 
-| Charter | Focus Area | Roles Covered | Status | Issues Logged |
+| Session | What Was Tested | Roles Covered | Status | Issues Found |
 | :--- | :--- | :--- | :---: | :--- |
-| [`sessions/charter-01-rbac.md`](sessions/charter-01-rbac.md) | Authentication, Role Routing, RBAC Boundaries & Guest Donor Flows | Guest (Donor), ChangeMaker, Tech Volunteer | Complete | `#1` – `#4` |
-| [`sessions/charter-02-lifecycle.md`](sessions/charter-02-lifecycle.md) | End-to-End Task Lifecycle: Brief Creation, Matching, Handover, Milestones & Sign-Off | ChangeMaker, Tech Volunteer | Complete | `#5` – `#11` |
-| [`sessions/charter-03-validation.md`](sessions/charter-03-validation.md) | Input Validation, Boundary Conditions, Search/Filters & State Integrity | ChangeMaker, Tech Volunteer | Complete | `#12` – `#13` |
+| [`sessions/charter-01-rbac.md`](sessions/charter-01-rbac.md) | Sign-in, role-based page access, permissions, and Guest Donor flows | Guest (Donor), ChangeMaker, Tech Volunteer | Complete | `#1` – `#4` |
+| [`sessions/charter-02-lifecycle.md`](sessions/charter-02-lifecycle.md) | Full task workflow: creating a brief, matching, handover, milestones, and sign-off | ChangeMaker, Tech Volunteer | Complete | `#5` – `#11` |
+| [`sessions/charter-03-validation.md`](sessions/charter-03-validation.md) | Form validation, limits/edge cases, search & filters, and data consistency | ChangeMaker, Tech Volunteer | Complete | `#12` – `#13` |
 
 ---
 
 ## Key Verified Guardrails & Highlights
-- **End-to-End Value Loop Verified:** Full project lifecycle confirmed from ChangeMaker brief submission through Techmo admin approval, volunteer matching, handover, milestone approval, ChangeMaker sign-off, and automated Volunteer **Impact** metric updates (hours contributed, projects completed, ChangeMakers supported).
-- **Security & Route Protection:** Unauthenticated route guards, cross-role isolation, logout session invalidation, `404` handling on invalid project IDs, and HTML/XSS output escaping on profile fields verified.
-- **Root-Cause Deduplication:** Shared UI defects (such as confirmation modals rendering at `top: 0, left: 0` across Delete, Start Project, and Sign-Off dialogs, and auto-draft creation across both Software and Equipment catalogs) were consolidated with cross-reproduction notes rather than filed as duplicate tickets.
+- **Full Project Lifecycle Verified:** Confirmed the core workflow works from start to finish—from a ChangeMaker submitting a brief and Techmo approving it, through volunteer matching, project handover, milestone approvals, final sign-off, and automatic updates to a volunteer's **Impact** stats (hours contributed, projects completed, and ChangeMakers supported).
+- **Access Control & Basic Security:** Verified that logged-out users are blocked from private pages, roles cannot access each other's views, logging out properly ends the session, invalid project links show a clean `404` page, and special characters or HTML tags entered in profile fields are safely escaped rather than executed.
+- **Grouped Related Bugs Instead of Filing Duplicates:** When the same underlying UI issue showed up in multiple places—such as confirmation pop-ups appearing in the top-left corner across Delete, Start Project, and Sign-Off dialogs, or going back after selecting a tech solution or equipment request creating a draft and forcing a restart—I grouped them into single tickets with notes on everywhere they occur.
 
 ---
 
 ## Repository Structure
-- `test-plan.md` — Living test plan: scope, user personas, risk matrix, severity/priority triage rules, and release readiness criteria.
-- `sessions/` — Time-boxed Session-Based Test Management (SBTM) charters, execution logs, UI/UX notes, and post-session debriefs.
-- `issues` *(GitHub Issues tab)* — Structured bug reports (`#1`–`#13`) with reproduction steps, expected vs. actual behavior, and suggested fixes.
-- `tests/` — Automated Playwright + TypeScript smoke and regression suite targeting core RBAC, lifecycle, and validation paths (`test.fixme` tracking open defects).
+- `test-plan.md` — Main test plan covering what was tested, user roles, key risk areas, bug priority rules, and launch readiness criteria.
+- `sessions/` — Focused testing session guides, test notes, UI/UX observations, and wrap-up summaries.
+- `issues` *(GitHub Issues tab)* — Detailed bug reports (`#1`–`#13`) with step-by-step reproduction steps, expected vs. actual behavior, and suggested fixes.
+- `tests/` — Automated Playwright + TypeScript checks covering core sign-in, permissions, project workflow, and form validation paths (with `test.fixme` markers tracking open bugs).
