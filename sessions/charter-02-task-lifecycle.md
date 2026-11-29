@@ -1,71 +1,66 @@
-# Charter 02: Core Task Lifecycle (Create, Discover, Claim & Submit)
+# Charter 02: Project Requests, Discovery, Claiming & Submission
 
-- **Date:** 2026-11-24 
-- **Time Box:** 90 mins (across ChangeMaker, Volunteer & Admin review checkpoints)
-- **Environment:** Web (Desktop / Responsive Viewport, Chrome + DevTools)
+- **Date:** 2026-11-24
+- **Time Box:** 90 minutes (across ChangeMaker, Volunteer, and approval checkpoints)
+- **Environment:** Web (Desktop & responsive viewport, Chrome with browser developer tools)
 - **Accounts Used:** ChangeMaker / NGO (Approved), Tech Volunteer
 
 ---
 
 ## My Mission
-Explore the core Techmo value loop: building and validating a project request as a **ChangeMaker**, and discovering, viewing, applying to, executing, and signing off on live tasks across **Tech Volunteer** and **ChangeMaker** accounts.
+Explore the core Techmo workflow: creating and checking a project request as a **ChangeMaker**, and finding, opening, applying for, working on, and approving live tasks across **Tech Volunteer** and **ChangeMaker** accounts.
 
 ---
 
 ## Charter Checklist
-- [x] **ChangeMaker Project Builder (`/dashboard/projects/builder/`):** Test required fields, character limits, blank-submit validation, cause/skill tag selection, timeline/deadline inputs, and saving/editing a draft project.
-- [x] **Volunteer Task Feed (`/dashboard/projects/`):** Inspect existing live projects, matching badges (`Matches you`), and project detail pages. *(Deep-dive search/filter boundary testing carried over to Charter 03.)*
-- [x] **Task Claim / Application & Execution Flow:** Verify Tech Volunteer application flow, duplicate-apply prevention, admin-mediated matching, Handover confirmation, milestone submission, ChangeMaker sign-off, and Volunteer Impact calculation.
-- [x] **Network & Error Handling:** Keep DevTools Network tab open during builder save, application, handover, and milestone submission actions to catch any `4xx`/`5xx` API errors or missing loading states.
+- [x] **ChangeMaker Project Builder:** Check required fields, character limits, blank-form error messages, cause and skill tag selection, timeline and deadline inputs, and saving or editing a draft project.
+- [x] **Volunteer Task Feed:** Review live projects, match labels (`Matches you`), and project detail pages *(deeper search and filter checks moved to Charter 03)*.
+- [x] **Task Application & Delivery Flow:** Check how Tech Volunteers apply, block duplicate applications, complete admin-guided matching, confirm handover, submit milestones, get ChangeMaker approval, and see Volunteer Impact updates.
+- [x] **Network & Error Handling:** Watch browser network requests during project saving, applying, handover, and milestone submission to catch failed requests or missing loading states.
 
 ---
 
 ## Session Notes
 
 ### What Worked
-- ChangeMaker approval status banner and `+ New project` CTA display clearly on the Home dashboard upon signing in.
-- Post-approval project drafts persist cleanly in `/dashboard/projects` with progress status (`5 questions left to answer`) and `Continue` / delete actions.
-- Website address field accepts root domains without requiring `https://` (e.g., `testwebsite.com`).
-- End-to-end project submission transitions the listing cleanly from `DRAFT` to `WITH TECHMO` (*"Techmo is reviewing your brief"*) and switches the primary action to `View brief`.
-- **Duplicate-Apply Guardrail on Volunteer Detail View:** Submitting a volunteer application immediately replaces the right-hand CTA sidebar with a persistent status card (*"Your application is with Techmo"*, exact application date, and 3-step assignment tracker), preventing duplicate applications without relying on a transient toast.
-- **Mediated Matching & Handover Flow:** Once Techmo admin approves the brief and assigns the volunteer, both roles sync cleanly through `HANDOVER` (with an explicit *"Nothing to hand over"* state when no assets/logins are required) and `PROJECT IN PROGRESS` (*"Waiting for the volunteer to start"* on ChangeMaker until the volunteer confirms handover).
-- **Cross-Role Milestone Sync & Final Sign-Off:** Submitted milestones update immediately across both Volunteer (*"Submitted ... by you"*) and ChangeMaker (*"Submitted ... by your volunteer"*) with `WITH TECHMO FOR REVIEW` badges. Once Techmo approves all milestones, the ChangeMaker receives a **"Ready for your sign-off"** prompt (with a *"Something isn't right"* dispute option), and signing off updates the project to `COMPLETED` while accurately crediting **Hours contributed** (`12`), **Projects completed** (`1`), and **ChangeMakers supported** (`1`) on the Volunteer **Impact** tab.
+- **ChangeMaker Home & Drafts:** The approval status banner and **+ New project** button show clearly on the Home dashboard after sign-in, and saved drafts stay in the projects list with progress details (`5 questions left to answer`) plus **Continue** and delete options.
+- **Website Field Flexibility:** The website field accepts plain domain names without requiring `https://` (for example, `testwebsite.com`).
+- **Brief Submission Flow:** Submitting a finished project moves it smoothly from draft to Techmo review (*"Techmo is reviewing your brief"*) and changes the main button to **View brief**.
+- **Duplicate-Application Guardrail:** Submitting a volunteer application right away replaces the side action panel with a steady status card (*"Your application is with Techmo"*, exact application date, and a 3-step assignment tracker), stopping duplicate applications without relying on a brief pop-up message.
+- **Guided Matching & Handover:** After Techmo reviews the brief and assigns the volunteer, both sides stay aligned through handover—including a clear *"Nothing to hand over"* state when no files or logins are needed—and move into active work (*"Waiting for the volunteer to start"* for the ChangeMaker until the volunteer confirms handover).
+- **Milestone Sync & Final Approval:** Submitted milestones appear right away for both roles (*"Submitted ... by you"* for the volunteer and *"Submitted ... by your volunteer"* for the ChangeMaker) with review status labels. Once Techmo approves all milestones, the ChangeMaker gets a **"Ready for your sign-off"** prompt (alongside a *"Something isn't right"* option), and confirming completion marks the project finished while updating **Hours contributed** (`12`), **Projects completed** (`1`), and **ChangeMakers supported** (`1`) on the volunteer **Impact** tab.
 
-### Bugs & Weird Behavior (Steps, Role & DevTools Clues)
-- **[P2] Pre-approval project draft disappears after ChangeMaker approval:** Signed in after ChangeMaker approval and navigated to Projects; the project draft created prior to approval is missing and cannot be found anywhere on the dashboard. *(Isolated to pre-approval drafts; post-approval drafts persist normally.)*
-- **[P2] Dependent milestones can be submitted before prerequisite milestones are approved:** On a project with sequential dependencies (*Test Milestone 2 — after Test Milestone 1*, *Test Milestone 3 — after Test Milestone 2*), the Tech Volunteer workspace allowed submitting all 4 milestones simultaneously while Milestone 1 was still `WITH TECHMO FOR REVIEW`, bypassing the gated milestone review workflow.
-- **[P3] Shared confirmation modal component renders pinned to top-left corner (`0, 0`):** Triggering confirmation modals across both roles—**Delete this project?** (ChangeMaker), **Start the project?** (Tech Volunteer), and **Sign off the finished work?** (ChangeMaker)—renders the dialog flush against the top-left edge of the viewport, overlapping the sidebar and clipping the page header instead of centering on screen.
-- **[P3] Selecting a template immediately creates an empty draft with no back-to-catalog path:** Clicking a template in `/dashboard/projects/builder/?track=BUILD` auto-persists an empty draft; navigating back exits to `/dashboard/projects`, forcing users to delete the draft just to inspect or switch templates.
-- **Submitted brief retains active delete icon:** Projects in `WITH TECHMO` review status still display an active trash icon next to `View brief`—worth verifying whether ChangeMakers are intended to delete briefs mid-review.
-- **[P3] Duplicate option with shared selection state on Tech Volunteer application form:** In the Volunteer project application checklist, the *"Someone to make decisions and give feedback"* option renders twice and toggles both checkboxes simultaneously when clicked (`#9`).
+### Bugs & Weird Behavior (Steps, Role & Context)
+- **[P2] Pre-approval draft disappears after ChangeMaker approval (ChangeMaker):** Signed in after ChangeMaker approval and opened the Projects view; a draft started before approval was gone and could not be found on the dashboard *(only affected pre-approval drafts; drafts started after approval stayed saved)*.
+- **[P2] Dependent milestones can be submitted early (Tech Volunteer):** On a project with sequential steps (*Test Milestone 2 — after Test Milestone 1*, *Test Milestone 3 — after Test Milestone 2*), the volunteer view allowed submitting all 4 milestones at once while Milestone 1 was still awaiting Techmo review, skipping the step-by-step review order.
+- **[P3] Confirmation pop-ups sit pinned to the top-left corner (ChangeMaker & Tech Volunteer):** Opening confirmation dialogs across both roles—**Delete this project?** (ChangeMaker), **Start the project?** (Tech Volunteer), and **Sign off the finished work?** (ChangeMaker)—placed the box flush against the top-left edge of the screen, overlapping the menu and clipping the top header instead of centering.
+- **[P3] Picking a template saves an empty draft with no easy way back (ChangeMaker):** Selecting a template in the project builder immediately saved an empty draft; going back returned to the main projects list, forcing extra steps to delete the draft just to compare or switch templates.
+- **[P3] Delete icon stays visible on submitted briefs (ChangeMaker):** Projects awaiting Techmo review still showed an active trash icon next to **View brief**—worth confirming whether ChangeMakers should be able to delete a brief while it is under review.
+- **[P3] Duplicate checkbox option with linked selection state (Tech Volunteer):** On the project application checklist, the *"Someone to make decisions and give feedback"* option appeared twice and checked or unchecked both boxes together when clicked (`#9`).
 
-### My UI/UX Notes & Questions for the Founder
-- **Post-approval onboarding guidance & dashboard real estate:** While the Home dashboard provides a `+ New project` CTA, first-time approved ChangeMakers get no walkthrough of the review/matching workflow, and prominent right-column space is used for static profile metadata (*"Causes you work on"*).
-- **Project type selection UX:** Card titles (*"Something built for us"* vs. *"Equipment for our work"*) are inconsistent and vague, the `SOFTWARE` pill contradicts including *"training"* in the description, and the example text reads like unformatted tag slugs (*"website, website minor update, website set-up..."*).
-- **Project template catalog layout (`/dashboard/projects/builder/?track=BUILD`):** Displaying 23+ large stock-photo cards across 5 stacked categories creates excessive vertical scrolling and visual clutter. Adding category filter tabs/pills, a search bar, or compact icon-based cards would make scanning and comparing templates much faster.
-- **Persona / copy mismatch for Individual ChangeMakers:** Form copy defaults to organizational plural pronouns (*"Yes, we have them"*, *"We have some of them"*, *"Something built for us"*) even when the account was registered as an Individual ChangeMaker, clashing with singular question prompts (*"Do you have the logins..."*).
-- **Volunteer application & handover micro-copy polish:**
-  - On the post-application sidebar, Steps `1`, `2`, and `3` all use identical solid dark-navy badges even though Steps 1–2 are complete and Step 3 is pending.
-  - During pre-handover scoping (*"Techmo is writing the plan"*), the Volunteer `/projects` page groups the project under **In progress** even though work hasn't started yet.
-  - On the Volunteer Handover screen, when *"Nothing to hand over — No access or files are needed for this project"* is displayed, the confirmation bar directly below still reads *"Check each login works and the files open, then confirm."*
+### UI/UX Notes
+- **Post-Approval Guidance & Dashboard Layout:** After approval, the Home dashboard includes a **+ New project** button, but first-time approved ChangeMakers have no quick guide to how review and matching work, while prominent right-column space holds static profile details (*"Causes you work on"*).
+- **Project Type Selection Clarity:** The option cards (*"Something built for us"* vs. *"Equipment for our work"*) feel uneven and broad, the `SOFTWARE` label clashes with including *"training"* in the description, and the examples read like raw system labels (*"website, website minor update, website set-up..."*).
+- **Template Catalog Layout:** Showing 23 or more large photo cards stacked across 5 sections creates heavy scrolling and visual clutter; category filters, search, or more compact cards would make comparing templates much easier.
+- **Wording for Individual ChangeMakers:** Form choices default to plural group wording (*"Yes, we have them"*, *"We have some of them"*, *"Something built for us"*) even when a ChangeMaker signs up as an individual, which clashes with singular prompts like *"Do you have the logins..."*.
 
 ---
 
 ## GitHub Issues Opened
-- [x] `#5` — `[P2] Project draft created prior to ChangeMaker approval disappears after approval`
-- [x] `#6` — `[P3] ChangeMaker dashboard UX: No post-approval workflow walkthrough and prominent static "Causes you work on" card`
-- [x] `#7` — `[P3] Project builder UX: Selecting a template immediately creates an empty draft with no option to return to the template catalog`
-- [x] `#8` — `[P3] Delete project confirmation modal renders pinned to top-left corner instead of centered`
-- [x] `#9` — `[P3] Tech Volunteer application UI: Duplicate "Someone to make decisions and give feedback" option renders twice and shares selection state`
-- [x] `#10` — `[P3] Tech Volunteer project workspace: "Start the project?" confirmation modal renders pinned to top-left corner instead of centered`
-- [x] `#11` — `[P2] Tech Volunteer milestone submission: Dependent milestones can be submitted before prerequisite milestones are approved`
+- [x] `#5` — `[P2] Project draft created before ChangeMaker approval disappears after approval`
+- [x] `#6` — `[P3] ChangeMaker dashboard: Missing post-approval workflow guide and prominent static "Causes you work on" card`
+- [x] `#7` — `[P3] Project builder: Picking a template immediately saves an empty draft with no easy way back to browse templates`
+- [x] `#8` — `[P3] Delete project confirmation pop-up sits pinned to the top-left corner instead of centered`
+- [x] `#9` — `[P3] Tech Volunteer application checklist: Duplicate "Someone to make decisions and give feedback" option appears twice and shares selection state`
+- [x] `#10` — `[P3] Tech Volunteer project workspace: "Start the project?" confirmation pop-up sits pinned to the top-left corner instead of centered`
+- [x] `#11` — `[P2] Tech Volunteer milestone submission: Dependent milestones can be submitted before earlier milestones are approved`
 
 ---
 
 ## Post-Session Debrief
 - **Top 3 issues found:**
-  1. Pre-approval ChangeMaker project drafts disappearing once the account is approved (`#5`, P2).
-  2. Dependent downstream milestones allowing concurrent submission before prerequisite milestones are reviewed/approved (`#11`, P2).
-  3. Shared confirmation modal layout bug pinning dialogs to `(0, 0)` across Delete Project (`#8`), Start Project (`#10`), and Sign Off Project (`P3`).
-- **Biggest unknown / blocker:** Resolved—Techmo admin reviewed and approved the test brief and all 4 milestones, enabling full end-to-end verification through ChangeMaker final sign-off and Volunteer Impact metrics calculation.
-- **Next charter idea:** Charter 03 — Input Validation, Boundary Conditions & State Integrity (`charter-03-validation.md`): test blank/whitespace inputs, boundary lengths, special characters, Volunteer catalog search/filters, ChangeMaker equipment request validation, and Account/Impact persistence.
+  1. Project drafts started before ChangeMaker approval disappearing once the account is approved (`#5`, P2).
+  2. Later dependent milestones allowing submission at the same time before earlier milestones are reviewed and approved (`#11`, P2).
+  3. Shared confirmation pop-up layout placing dialogs flush against the top-left corner across Delete Project (`#8`), Start Project (`#10`), and Sign Off Project (`P3`).
+- **Biggest unknown / blocker:** Resolved—Techmo admin reviewed and approved the test brief and all 4 milestones, allowing full end-to-end testing through final ChangeMaker sign-off and Volunteer Impact updates.
+- **Next focus area:** **Charter 03 — Input Checks, Edge Cases & Saved State (`charter-03-validation.md`):** Test blank or extra-space inputs, text length limits, special characters, volunteer project search and filters, ChangeMaker equipment request checks, and saved Account and Impact details.
